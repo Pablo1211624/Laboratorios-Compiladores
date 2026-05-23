@@ -1,0 +1,263 @@
+Created by PLY version 3.11 (http://www.dabeaz.com/ply)
+
+Grammar
+
+Rule 0     S' -> S
+Rule 1     S -> A
+Rule 2     A -> b_token B
+Rule 3     A -> a_token C
+Rule 4     B -> a_token D
+Rule 5     B -> b_token A
+Rule 6     B -> <empty>
+Rule 7     D -> a_token B
+Rule 8     D -> b_token C
+Rule 9     C -> a_token A
+Rule 10    C -> b_token D
+Rule 11    a_token -> A_token
+Rule 12    b_token -> B_token
+
+Terminals, with rules where they appear
+
+A_token              : 11
+B_token              : 12
+error                : 
+
+Nonterminals, with rules where they appear
+
+A                    : 1 5 9
+B                    : 2 7
+C                    : 3 8
+D                    : 4 10
+S                    : 0
+a_token              : 3 4 7 9
+b_token              : 2 5 8 10
+
+Parsing method: LALR
+
+state 0
+
+    (0) S' -> . S
+    (1) S -> . A
+    (2) A -> . b_token B
+    (3) A -> . a_token C
+    (12) b_token -> . B_token
+    (11) a_token -> . A_token
+
+    B_token         shift and go to state 5
+    A_token         shift and go to state 6
+
+    S                              shift and go to state 1
+    A                              shift and go to state 2
+    b_token                        shift and go to state 3
+    a_token                        shift and go to state 4
+
+state 1
+
+    (0) S' -> S .
+
+
+
+state 2
+
+    (1) S -> A .
+
+    $end            reduce using rule 1 (S -> A .)
+
+
+state 3
+
+    (2) A -> b_token . B
+    (4) B -> . a_token D
+    (5) B -> . b_token A
+    (6) B -> .
+    (11) a_token -> . A_token
+    (12) b_token -> . B_token
+
+    $end            reduce using rule 6 (B -> .)
+    A_token         shift and go to state 6
+    B_token         shift and go to state 5
+
+    b_token                        shift and go to state 7
+    B                              shift and go to state 8
+    a_token                        shift and go to state 9
+
+state 4
+
+    (3) A -> a_token . C
+    (9) C -> . a_token A
+    (10) C -> . b_token D
+    (11) a_token -> . A_token
+    (12) b_token -> . B_token
+
+    A_token         shift and go to state 6
+    B_token         shift and go to state 5
+
+    a_token                        shift and go to state 10
+    C                              shift and go to state 11
+    b_token                        shift and go to state 12
+
+state 5
+
+    (12) b_token -> B_token .
+
+    A_token         reduce using rule 12 (b_token -> B_token .)
+    B_token         reduce using rule 12 (b_token -> B_token .)
+    $end            reduce using rule 12 (b_token -> B_token .)
+
+
+state 6
+
+    (11) a_token -> A_token .
+
+    A_token         reduce using rule 11 (a_token -> A_token .)
+    B_token         reduce using rule 11 (a_token -> A_token .)
+    $end            reduce using rule 11 (a_token -> A_token .)
+
+
+state 7
+
+    (5) B -> b_token . A
+    (2) A -> . b_token B
+    (3) A -> . a_token C
+    (12) b_token -> . B_token
+    (11) a_token -> . A_token
+
+    B_token         shift and go to state 5
+    A_token         shift and go to state 6
+
+    b_token                        shift and go to state 3
+    A                              shift and go to state 13
+    a_token                        shift and go to state 4
+
+state 8
+
+    (2) A -> b_token B .
+
+    $end            reduce using rule 2 (A -> b_token B .)
+
+
+state 9
+
+    (4) B -> a_token . D
+    (7) D -> . a_token B
+    (8) D -> . b_token C
+    (11) a_token -> . A_token
+    (12) b_token -> . B_token
+
+    A_token         shift and go to state 6
+    B_token         shift and go to state 5
+
+    a_token                        shift and go to state 14
+    D                              shift and go to state 15
+    b_token                        shift and go to state 16
+
+state 10
+
+    (9) C -> a_token . A
+    (2) A -> . b_token B
+    (3) A -> . a_token C
+    (12) b_token -> . B_token
+    (11) a_token -> . A_token
+
+    B_token         shift and go to state 5
+    A_token         shift and go to state 6
+
+    a_token                        shift and go to state 4
+    A                              shift and go to state 17
+    b_token                        shift and go to state 3
+
+state 11
+
+    (3) A -> a_token C .
+
+    $end            reduce using rule 3 (A -> a_token C .)
+
+
+state 12
+
+    (10) C -> b_token . D
+    (7) D -> . a_token B
+    (8) D -> . b_token C
+    (11) a_token -> . A_token
+    (12) b_token -> . B_token
+
+    A_token         shift and go to state 6
+    B_token         shift and go to state 5
+
+    b_token                        shift and go to state 16
+    D                              shift and go to state 18
+    a_token                        shift and go to state 14
+
+state 13
+
+    (5) B -> b_token A .
+
+    $end            reduce using rule 5 (B -> b_token A .)
+
+
+state 14
+
+    (7) D -> a_token . B
+    (4) B -> . a_token D
+    (5) B -> . b_token A
+    (6) B -> .
+    (11) a_token -> . A_token
+    (12) b_token -> . B_token
+
+    $end            reduce using rule 6 (B -> .)
+    A_token         shift and go to state 6
+    B_token         shift and go to state 5
+
+    a_token                        shift and go to state 9
+    B                              shift and go to state 19
+    b_token                        shift and go to state 7
+
+state 15
+
+    (4) B -> a_token D .
+
+    $end            reduce using rule 4 (B -> a_token D .)
+
+
+state 16
+
+    (8) D -> b_token . C
+    (9) C -> . a_token A
+    (10) C -> . b_token D
+    (11) a_token -> . A_token
+    (12) b_token -> . B_token
+
+    A_token         shift and go to state 6
+    B_token         shift and go to state 5
+
+    b_token                        shift and go to state 12
+    C                              shift and go to state 20
+    a_token                        shift and go to state 10
+
+state 17
+
+    (9) C -> a_token A .
+
+    $end            reduce using rule 9 (C -> a_token A .)
+
+
+state 18
+
+    (10) C -> b_token D .
+
+    $end            reduce using rule 10 (C -> b_token D .)
+
+
+state 19
+
+    (7) D -> a_token B .
+
+    $end            reduce using rule 7 (D -> a_token B .)
+
+
+state 20
+
+    (8) D -> b_token C .
+
+    $end            reduce using rule 8 (D -> b_token C .)
+

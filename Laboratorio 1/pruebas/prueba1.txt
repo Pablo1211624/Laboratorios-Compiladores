@@ -1,0 +1,5 @@
+Bin varBin = 1010;
+Oct varOct = 17;
+Hex varHex = 1F;
+
+(varBin + 111) - 11

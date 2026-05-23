@@ -1,0 +1,3 @@
+Hex varHex = 1F;
+
+(varHex - G) + varHex

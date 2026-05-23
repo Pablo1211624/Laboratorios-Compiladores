@@ -1,0 +1,5 @@
+Hex A = A3;
+Bin B = 0;
+Oct C = 70;
+
+(A * 2) + (C - B)
